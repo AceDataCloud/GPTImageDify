@@ -2,6 +2,10 @@
 
 # GPT Image Dify 插件：手把手教程
 
+**0.0.6 模型目录更新：**生成和编辑工具已包含各自公开 API 定义中的全部 24 个模型 ID，包括 GPT Image 2.6 Flare/Sunburst、2.5 的显式 reverse 变体及 Nano Banana 2.1。默认仍为 `gpt-image-2`，已有工作流不改模型。请先核对已安装的市场版本，新列表需要发布后升级插件。
+
+源码每日同步读取公开 API 元数据，同时更新 Dify 下拉框与运行时校验，执行正常测试，并由 Dev bot 建立带版本升级的 PR。仍需经过官方市场审核并安装新版；同步不会生成图片。维护者可运行 `python scripts/sync_model_catalog.py --refresh`，或用 `--check` 离线核对目录。
+
 **GPT Image** 是可独立安装的 Ace 服务集成，不代表 GPT Image 官方账号或背书。插件免费，实际请求按 Ace 账号权限和当前价格计费。
 
 **0.0.4 版本说明：**安装此版本后可看到明确的提供方标题、市场分类和界面内 Applications 获取 Key 链接。请核对工作区版本及[市场入口](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image)；市场或已安装旧包可能仍显示此前标题。保留的截图是真实历史界面，不是本次元数据更新的新截图。
@@ -22,11 +26,11 @@
 
 1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=gptimagedify_readme_api_key)。
 2. 找到 **通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。本教程需要核对 **OpenAI 图像生成** 的调用权限、余额和当前价格。
-3. 要用已有 Key，点击图中 **①复制**。要给 Dify 单独创建一个 Key，点击 **②管理密钥**，再点右上角 **创建**。
+3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。然后点击图中 **①复制** 使用当前 Key；要给 Dify 单独创建一个 Key，点击 **②管理密钥**，再点右上角 **创建**。
 
 ![复制已有Key或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/get-api-key-en.png)
 
-4. 填名称，例如 `Dify tutorial`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/openai/images/generations`, `/openai/tasks`。
+4. 为单独创建的 Key 填名称，例如 `Dify tutorial`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/openai/images/generations`, `/openai/tasks`。
 
 ![创建独立的Dify凭据](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/create-api-key-en.png)
 
