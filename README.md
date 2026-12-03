@@ -1,5 +1,7 @@
 # GPT Image for Dify: step-by-step guide
 
+**Advanced image options (0.0.10):** GPT Image 2.5/2.6 models can use `xhigh` or `max` quality. GPT Image 2.6 also offers composition complexity and GIF output with optional frame count and duration. Static 2.6 edits can use a transparent PNG annotation layer matching the first reference image. GIF cannot be combined with annotation, output compression or partial images. Check model access and current pricing before running a workflow; the installed Marketplace version may differ from this author release.
+
 **Model catalog update (0.0.6):** generation and editing now include all 24 model IDs in their published API definitions, including GPT Image 2.6 Flare/Sunburst, the explicit 2.5 reverse variants, and Nano Banana 2.1. The default remains `gpt-image-2`; existing workflows are unchanged. Check the installed Marketplace version before expecting the expanded list.
 
 The daily source synchronization reads public API metadata, updates both Dify selectors and the runtime validation enums, runs the normal tests, and opens a Dev-bot PR with a version bump. Official Marketplace review and installation of the published update are still required. No generation is performed by synchronization. Maintainers can run `python scripts/sync_model_catalog.py --refresh` or use `--check` for an offline parity check.

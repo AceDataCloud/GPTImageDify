@@ -31,6 +31,7 @@ This image plugin covers OpenAI image generation, editing and image-task APIs. C
 - `openai_get_task`: `id` → task_id.
 - `openai_generate_image`: `n` → count, `response_format` → URL output for Dify media, `async_` → Dify submit/poll output: async=true, stream=false.
 - `openai_edit_image`: `image` → image_urls, `n` → count, `response_format` → URL output for Dify media, `async_` → Dify submit/poll output: async=true, stream=false.
+- Generation and editing expose 2.5/2.6 `xhigh`/`max` quality and 2.6 complexity, GIF frame count and frame duration. Editing also accepts a 2.6 static PNG annotation layer. Model and incompatible-option checks run before submission.
 
 ## Verification boundary
 
