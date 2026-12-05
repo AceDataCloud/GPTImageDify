@@ -6,21 +6,17 @@
 
 The daily source synchronization reads public API metadata, updates both Dify selectors and the runtime validation enums, runs the normal tests, and opens a Dev-bot PR with a version bump. Official Marketplace review and installation of the published update are still required. No generation is performed by synchronization. Maintainers can run `python scripts/sync_model_catalog.py --refresh` or use `--check` for an offline parity check.
 
-**GPT Image** is the independently installable Ace integration, not an official GPT Image account or endorsement. The plugin is free; service requests follow your Ace account permissions and current pricing.
+**GPT Image by Ace Data Cloud** is an independent integration. Ace Data Cloud claims no affiliation with or endorsement by OpenAI. The plugin is free. API requests follow your Ace Data Cloud account permissions and current pricing.
 
-**Version 0.0.4 guide:** the explicit provider label, Marketplace `image` category and in-product Applications link apply when this version is installed. Check the version in your workspace and the [Marketplace entry](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image); an older public or installed package may show the previous label. Existing screenshots are real historical interface captures, not screenshots of this metadata update.
-
-Generate one image from a prompt. This guide takes you from your first API key to the result in a Dify Workflow. Screenshots use Dify CE 1.17.1 in English; later versions may move the same controls.
+Generate one image from a prompt. This guide takes you from your first API key to the result in a Dify Workflow. Credential screens may look different depending on your Dify version.
 
 [Read in Simplified Chinese](https://github.com/AceDataCloud/GPTImageDify/blob/main/readme/README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen&utm_content=gptimagedify_readme_pricing)
 
 ## 1. Install the correct plugin
 
-Open [GPT Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **GPT Image**. Its card should say **From Marketplace**.
+Open [GPT Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **GPT Image by Ace Data Cloud**. Its card should say **From Marketplace**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
-
-![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/01-installed.png)
 
 ## 2. Get an API key with the correct access
 
@@ -38,7 +34,7 @@ Copy only the token string. Do not add `Bearer `, quotation marks, or the screen
 
 ## 3. Authorize GPT Image in Dify
 
-1. Open **Integrations → Tools → Tool Plugin → GPT Image**.
+1. Open **Integrations → Tools → Tool Plugin → GPT Image by Ace Data Cloud**.
 2. Click **API Key Authorization Configuration**. If an authorization already exists, click **1 Authorization** first, then the configuration button.
 3. Enter an **Authorization Name**, such as `Ace Data Cloud`, and paste the copied token into **Ace Data Cloud Bearer Token**.
 4. Choose who may use the credential and click **Save**. Never put a key in a prompt or workflow export.
@@ -51,9 +47,7 @@ Open **Studio → Create → Create from Blank → Workflow**, name it, and crea
 
 **Start → GPT Image Generate Image → GPT Image Retrieve Task → Output**.
 
-Use the **+** button to add a **Tool**, select this plugin, and choose the exact action above. Rename the generation node **GPT Image** and the query node **Retrieve completed task** to match the screenshots. Leave Start inputs empty for this fixed first example. Keep **Retry on Failure** off on the generation node.
-
-![Workflow connections](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/03-workflow.png)
+Use the **+** button to add a **Tool**, select this plugin, and choose the exact action above. Rename the generation node **GPT Image** and the query node **Retrieve completed task** so both steps are recognizable in the Output node. Leave Start inputs empty for this fixed first example. Keep **Retry on Failure** off on the generation node.
 
 Select **GPT Image Generate Image** and set these fields. Leave unmentioned optional fields empty.
 
@@ -72,13 +66,9 @@ A single blue paper sphere on a plain cream background, clean studio photograph,
 
 Start with the verified `gpt-image-2` example. For another model, check its access, price and limits. To edit, choose **GPT Image Edit Image**, provide your accessible HTTPS reference image URL(s) in **Reference image URLs**, and a new prompt. Keep the task-query wiring below.
 
-![Fill the generation or search parameters](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/03-configure.png)
-
 ## 5. Wait for the same task and map the result
 
 Select **GPT Image Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **GPT Image → task_id**. It must be the output variable from the generation node, not its name typed as plain text. Set **Wait up to seconds** to `240`; leave Trace ID empty for this example.
-
-![Task ID variable binding](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/04-task-id.png)
 
 Select **Output**, click **+** to add output fields, and choose the variables below from **Retrieve completed task**:
 
@@ -89,8 +79,6 @@ Select **Output**, click **+** to add output fields, and choose the variables be
 | task_id | task_id | String |
 | media_urls | media_urls | Array[String] |
 | result | result | Object |
-
-![Map the query outputs](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/05-output.png)
 
 Click **Test Run → Start Run**. Generation may finish before the bounded wait expires; otherwise `status=pending` is normal. **Do not rerun the whole workflow while it is pending**, because that submits a new generation. Copy its task ID and create a separate **Start → GPT Image Retrieve Task → Output** workflow with that ID and a wait of 0 or 240. Query the same ID until `status=succeeded` and `success=true`; then open the links in `media_urls`. A green Dify workflow alone is not proof that the service task finished.
 
@@ -107,10 +95,6 @@ A completed result has this shape (the URL below illustrates the field; use your
   ]
 }
 ```
-
-![Actual completed Dify result](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/06-result.png)
-
-Actual run example; your task ID and media URL will differ.
 
 ## Troubleshooting
 

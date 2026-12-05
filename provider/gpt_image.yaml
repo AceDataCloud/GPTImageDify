@@ -2,13 +2,13 @@ identity:
   author: acedatacloud
   name: gpt_image
   label:
-    en_US: GPT Image
-    zh_Hans: GPT Image
-    ja_JP: GPT Image
-    pt_BR: GPT Image
+    en_US: GPT Image by Ace Data Cloud
+    zh_Hans: GPT Image（Ace Data Cloud）
+    ja_JP: GPT Image by Ace Data Cloud
+    pt_BR: GPT Image por Ace Data Cloud
   description:
-    en_US: Generate and edit images via Ace Data Cloud GPT Image APIs.
-    zh_Hans: 通过 Ace Data Cloud GPT Image API 生成与编辑图片。
+    en_US: Generate and edit images with this independent Ace Data Cloud integration for GPT Image.
+    zh_Hans: 使用 Ace Data Cloud 的独立 GPT Image 集成生成和编辑图片。
     ja_JP: Ace Data Cloud GPT Image API を使って画像生成・編集を行います。
     pt_BR: Gere e edite imagens via Ace Data Cloud GPT Image APIs.
   icon: icon.png
