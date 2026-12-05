@@ -13,3 +13,5 @@ tests/
 pyproject.toml
 docs/
 scripts/
+_assets/tutorial/
+CAPABILITIES.md
