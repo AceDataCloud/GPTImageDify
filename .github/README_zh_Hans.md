@@ -4,7 +4,9 @@
 
 用文字生成图片，或对参考图进行编辑，再查询完成的图像。**GPT Image** 是 Ace Data Cloud 的独立集成。Ace Data Cloud 未声称与 OpenAI 有关联或获得其背书。
 
-[English](README.md) · [服务和价格](https://platform.acedata.cloud/services/06f2acb7-e4d4-43de-9909-76e27b4e2355?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/main/docs/quickstart.dify.yml)
+[English](README.md) · [服务和价格](https://platform.acedata.cloud/services/06f2acb7-e4d4-43de-9909-76e27b4e2355?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+
+> **第一次出图**：安装插件并配置 Ace API Key，在 Studio [导入示例工作流](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/v0.1.2/docs/quickstart.dify.yml)，选择凭据并点击 **Test Run**。打开 `media_urls` 里的图片链接。任务进行中时，用原 `task_id` 查询。
 
 ## 1. 安装插件
 
@@ -113,8 +115,6 @@ GPT Image 2.5 和 2.6 支持 `xhigh`、`max` 画质。2.6 支持构图复杂度�
 | 429 限流 | 稍后再试并降低并发；不要打开付费生成的自动重试。 |
 | 超时、5xx、任务失败 | 先看原任务与请求历史，再决定是否重提；联系支持只提供 task_id/trace_id，不提供 Key。 |
 | 链接打不开 | 先确认任务最终成功，再检查 Dify 服务器/浏览器是否能访问返回的链接。 |
-
-[下载可导入工作流](https://github.com/AceDataCloud/GPTImageDify/raw/refs/heads/main/docs/quickstart.dify.yml)。在 Studio 导入后配置自己的凭据；文件不含任何 Key。
 
 ## 隐私、费用与支持
 
