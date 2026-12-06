@@ -6,7 +6,13 @@ Generate images from text or edit a reference image, then retrieve the finished 
 
 ## 1. Install
 
-Install [GPT Image](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/GPTImageDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages. In the Marketplace version, search for publisher `acedatacloud` and plugin ID `gpt_image`.
+### Install from Dify Marketplace
+
+Open [GPT Image](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) in Dify Marketplace, select **Install**, and choose your workspace. In the plugin list, look for publisher `acedatacloud` and plugin ID `gpt_image`.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/GPTImageDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file.
 
 The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
