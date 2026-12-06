@@ -1,22 +1,14 @@
-# GPT Image for Dify: step-by-step guide
-
-> **Version note:** This guide uses the current source package's display name. Older Marketplace versions and historical screenshots may show an earlier name. Check the publisher `acedatacloud` when installing.
-
-**Advanced image options (0.0.10):** GPT Image 2.5/2.6 models can use `xhigh` or `max` quality. GPT Image 2.6 also offers composition complexity and GIF output with optional frame count and duration. Static 2.6 edits can use a transparent PNG annotation layer matching the first reference image. GIF cannot be combined with annotation, output compression or partial images. Check model access and current pricing before running a workflow; the installed Marketplace version may differ from this author release.
-
-**Model catalog update (0.0.6):** generation and editing now include all 24 model IDs in their published API definitions, including GPT Image 2.6 Flare/Sunburst, the explicit 2.5 reverse variants, and Nano Banana 2.1. The default remains `gpt-image-2`; existing workflows are unchanged. Check the installed Marketplace version before expecting the expanded list.
-
-The daily source synchronization reads public API metadata, updates both Dify selectors and the runtime validation enums, runs the normal tests, and opens a Dev-bot PR with a version bump. Official Marketplace review and installation of the published update are still required. No generation is performed by synchronization. Maintainers can run `python scripts/sync_model_catalog.py --refresh` or use `--check` for an offline parity check.
+# GPT Image for Dify
 
 **GPT Image** is an independent integration. Ace Data Cloud claims no affiliation with or endorsement by OpenAI. The plugin is free. API requests follow your Ace Data Cloud account permissions and current pricing.
 
-Generate one image from a prompt. This guide takes you from your first API key to the result in a Dify Workflow. Credential screens may look different depending on your Dify version.
+Generate one image from a prompt.
 
 [Read in Simplified Chinese](https://github.com/AceDataCloud/GPTImageDify/blob/main/readme/README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
 
-## 1. Install the correct plugin
+## 1. Install
 
-Open [GPT Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **GPT Image**. Its card should say **From Marketplace**.
+Open [GPT Image](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → GPT Image**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
 
@@ -97,6 +89,10 @@ A completed result has this shape (the URL below illustrates the field; use your
   ]
 }
 ```
+
+## Image options
+
+GPT Image 2.5 and 2.6 support `xhigh` and `max` quality. GPT Image 2.6 also supports composition complexity and GIF frame controls. Static edits can use a transparent PNG annotation layer matching the first reference image. GIF cannot be combined with annotation, output compression or partial images.
 
 ## Troubleshooting
 
