@@ -2,25 +2,29 @@
 
 # GPT Image for Dify: step-by-step guide
 
+> **Version note:** This guide uses the current source package's display name. Older Marketplace versions and historical screenshots may show an earlier name. Check the publisher `acedatacloud` when installing.
+
+**Advanced image options (0.0.10):** GPT Image 2.5/2.6 models can use `xhigh` or `max` quality. GPT Image 2.6 also offers composition complexity and GIF output with optional frame count and duration. Static 2.6 edits can use a transparent PNG annotation layer matching the first reference image. GIF cannot be combined with annotation, output compression or partial images. Check model access and current pricing before running a workflow; the installed Marketplace version may differ from this author release.
+
 **Model catalog update (0.0.6):** generation and editing now include all 24 model IDs in their published API definitions, including GPT Image 2.6 Flare/Sunburst, the explicit 2.5 reverse variants, and Nano Banana 2.1. The default remains `gpt-image-2`; existing workflows are unchanged. Check the installed Marketplace version before expecting the expanded list.
 
 The daily source synchronization reads public API metadata, updates both Dify selectors and the runtime validation enums, runs the normal tests, and opens a Dev-bot PR with a version bump. Official Marketplace review and installation of the published update are still required. No generation is performed by synchronization. Maintainers can run `python scripts/sync_model_catalog.py --refresh` or use `--check` for an offline parity check.
 
-**GPT Image by Ace Data Cloud** is an independent integration. Ace Data Cloud claims no affiliation with or endorsement by OpenAI. The plugin is free. API requests follow your Ace Data Cloud account permissions and current pricing.
+**GPT Image** is an independent integration. Ace Data Cloud claims no affiliation with or endorsement by OpenAI. The plugin is free. API requests follow your Ace Data Cloud account permissions and current pricing.
 
 Generate one image from a prompt. This guide takes you from your first API key to the result in a Dify Workflow. Credential screens may look different depending on your Dify version.
 
-[Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=gptimagedify_readme_pricing)
+[Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
 ## 1. Install the correct plugin
 
-Open [GPT Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **GPT Image by Ace Data Cloud**. Its card should say **From Marketplace**.
+Open [GPT Image by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **GPT Image**. Its card should say **From Marketplace**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
 
 ## 2. Get an API key with the correct access
 
-1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=gptimagedify_readme_api_key).
+1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
 2. Find **General application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. For this tutorial, check **OpenAI generation** access and current pricing/balance before generating.
 3. If the **General application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
 
@@ -34,7 +38,7 @@ Copy only the token string. Do not add `Bearer `, quotation marks, or the screen
 
 ## 3. Authorize GPT Image in Dify
 
-1. Open **Integrations → Tools → Tool Plugin → GPT Image by Ace Data Cloud**.
+1. Open **Integrations → Tools → Tool Plugin → GPT Image**.
 2. Click **API Key Authorization Configuration**. If an authorization already exists, click **1 Authorization** first, then the configuration button.
 3. Enter an **Authorization Name**, such as `Ace Data Cloud`, and paste the copied token into **Ace Data Cloud Bearer Token**.
 4. Choose who may use the credential and click **Save**. Never put a key in a prompt or workflow export.

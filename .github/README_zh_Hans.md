@@ -2,25 +2,27 @@
 
 # GPT Image Dify 插件：手把手教程
 
+**高级图片选项（0.0.10）：**GPT Image 2.5/2.6 支持 `xhigh`、`max` 画质；2.6 还支持构图复杂度和 GIF 输出，可选帧数与单帧时长。2.6 静态编辑可使用与第一张参考图同尺寸的透明 PNG 标注层。GIF 不能与标注、输出压缩或中间预览图同时使用。运行前请确认模型权限和当前价格；市场已安装版本可能不同于作者发行版。
+
 **0.0.6 模型目录更新：**生成和编辑工具已包含各自公开 API 定义中的全部 24 个模型 ID，包括 GPT Image 2.6 Flare/Sunburst、2.5 的显式 reverse 变体及 Nano Banana 2.1。默认仍为 `gpt-image-2`，已有工作流不改模型。请先核对已安装的市场版本，新列表需要发布后升级插件。
 
 源码每日同步读取公开 API 元数据，同时更新 Dify 下拉框与运行时校验，执行正常测试，并由 Dev bot 建立带版本升级的 PR。仍需经过官方市场审核并安装新版；同步不会生成图片。维护者可运行 `python scripts/sync_model_catalog.py --refresh`，或用 `--check` 离线核对目录。
 
-**GPT Image by Ace Data Cloud** 是 Ace Data Cloud 的独立集成。Ace Data Cloud 未声称与 OpenAI 有关联或获得其背书。插件免费，API 请求按 Ace Data Cloud 账号权限和当前价格计费。
+**GPT Image** 是 Ace Data Cloud 的独立集成。Ace Data Cloud 未声称与 OpenAI 有关联或获得其背书。插件免费，API 请求按 Ace Data Cloud 账号权限和当前价格计费。
 
 输入提示词，生成一张图片。从获取 Key 开始，按下面步骤在 Dify 中看到第一次结果。凭据界面会因 Dify 版本而异。
 
-[English](README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=gptimagedify_readme_pricing)
+[English](README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
 ## 1. 安装正确的插件
 
-打开 [GPT Image 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **GPT Image by Ace Data Cloud**，卡片应显示 **From Marketplace**。
+打开 [GPT Image 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **GPT Image**，卡片应显示 **From Marketplace**。
 
 如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
 
 ## 2. 获取能调用该服务的 API Key
 
-1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=gptimagedify_readme_api_key)。
+1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)。
 2. 找到 **通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。本教程需要核对 **OpenAI 图像生成** 的调用权限、余额和当前价格。
 3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。然后点击图中 **①复制** 使用当前 Key；要给 Dify 单独创建一个 Key，点击 **②管理密钥**，再点右上角 **创建**。
 
@@ -34,7 +36,7 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 
 ## 3. 在 Dify 中保存凭据
 
-1. 进入 **Integrations → Tools → Tool Plugin → GPT Image by Ace Data Cloud**。
+1. 进入 **Integrations → Tools → Tool Plugin → GPT Image**。
 2. 点击 **API Key Authorization Configuration（API Key 授权配置）**。如果已有凭据，先点 **1 Authorization**，再进入配置。
 3. **Authorization Name（授权名称）**填写 `Ace Data Cloud`；**Ace Data Cloud Bearer Token** 填刚复制的 Key。
 4. 选择谁可以使用该凭据，点 **Save（保存）**。不要把 Key 放进提示词或导出的工作流。
