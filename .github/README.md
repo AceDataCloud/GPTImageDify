@@ -2,27 +2,25 @@
 
 # GPT Image for Dify
 
-**GPT Image** is an independent integration. Ace Data Cloud claims no affiliation with or endorsement by OpenAI. The plugin is free. API requests follow your Ace Data Cloud account permissions and current pricing.
+Generate images from text or edit a reference image, then retrieve the finished image. **GPT Image** is an independent integration. Ace Data Cloud claims no affiliation with or endorsement by OpenAI.
 
-Generate one image from a prompt.
-
-[Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+[Simplified Chinese](README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/06f2acb7-e4d4-43de-9909-76e27b4e2355?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/main/docs/quickstart.dify.yml)
 
 ## 1. Install
 
-Open [GPT Image](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → GPT Image**.
+Install [GPT Image](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/GPTImageDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages. In the Marketplace version, search for publisher `acedatacloud` and plugin ID `gpt_image`.
 
-If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
+The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
 ## 2. Get an API key with the correct access
 
 1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
-2. Find **General application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. For this tutorial, check **OpenAI generation** access and current pricing/balance before generating.
-3. If the **General application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
+2. Find **General Application**. If it is missing, choose **Initialize General Application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. Before the first run, check **OpenAI generation** access and current pricing and balance.
+3. If the **General Application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
 
 ![Copy an existing API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/get-api-key-en.png)
 
-4. For a separate key created through **Manage Keys**, give it a name, such as `Dify tutorial`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/openai/images/generations`, `/openai/tasks`.
+4. For a separate key created through **Manage Keys**, give it a name, such as `Dify`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/openai/images/generations`, `/openai/tasks`.
 
 ![Create an optional separate key](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/create-api-key-en.png)
 
@@ -76,6 +74,8 @@ Select **Output**, click **+** to add output fields, and choose the variables be
 | media_urls | media_urls | Array[String] |
 | result | result | Object |
 
+![Map the query outputs](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/65f9f0924eb7ba040148f50a4c61725c6358d866/_assets/tutorial/05-output.png)
+
 Click **Test Run → Start Run**. Generation may finish before the bounded wait expires; otherwise `status=pending` is normal. **Do not rerun the whole workflow while it is pending**, because that submits a new generation. Copy its task ID and create a separate **Start → GPT Image Retrieve Task → Output** workflow with that ID and a wait of 0 or 240. Query the same ID until `status=succeeded` and `success=true`; then open the links in `media_urls`. A green Dify workflow alone is not proof that the service task finished.
 
 ## 6. Check the expected output
@@ -101,7 +101,7 @@ GPT Image 2.5 and 2.6 support `xhigh` and `max` quality. GPT Image 2.6 also supp
 | What you see | What to do |
 |---|---|
 | Authorization fails / 401 or 403 | Copy the full API token, remove `Bearer `, check service access, balance, expiration and Allowed APIs. |
-| Invalid parameter / 400 | Copy the exact example model, action, resolution and JSON shape. Do not combine unrelated action fields. |
+| Invalid parameter / 400 | For the first run use gpt-image-2, 1024x1024 and low quality. For editing, choose the edit tool and supply a reachable reference image. |
 | `pending` or an empty media list | Query the same task ID again. Never regenerate just to poll. |
 | HTTP 429 | Wait, reduce concurrency and check service limits; do not enable automatic paid retries. |
 | Timeout / 5xx / failed task | Inspect the original task or request history before resubmitting. Contact support with task/trace ID, never your key. |
