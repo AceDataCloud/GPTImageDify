@@ -1,26 +1,24 @@
 # GPT Image Dify 插件
 
-**GPT Image** 是 Ace Data Cloud 的独立集成。Ace Data Cloud 未声称与 OpenAI 有关联或获得其背书。插件免费，API 请求按 Ace Data Cloud 账号权限和当前价格计费。
+用文字生成图片，或对参考图进行编辑，再查询完成的图像。**GPT Image** 是 Ace Data Cloud 的独立集成。Ace Data Cloud 未声称与 OpenAI 有关联或获得其背书。
 
-输入提示词，生成一张图片。
-
-[English](https://github.com/AceDataCloud/GPTImageDify/blob/main/README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+[English](https://github.com/AceDataCloud/GPTImageDify/blob/main/README.md) · [服务和价格](https://platform.acedata.cloud/services/06f2acb7-e4d4-43de-9909-76e27b4e2355?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/main/docs/quickstart.dify.yml)
 
 ## 1. 安装插件
 
-在 Dify Marketplace 打开 [GPT Image](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image)，点击 **Install（安装）**并选择工作区。在 Dify 中打开 **Integrations → Tools → Tool Plugin → GPT Image**。
+在 Dify Marketplace 安装 [GPT Image](https://marketplace.dify.ai/plugin/acedatacloud/gpt_image)。若工作区允许本地安装，也可从 [GitHub Releases](https://github.com/AceDataCloud/GPTImageDify/releases/latest) 下载 `.difypkg`，选择 **Plugins → Install Plugins → Local Package** 安装。 在 Marketplace 选择发布者 `acedatacloud`、插件 ID `gpt_image`。
 
-如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
+插件需要能通过 HTTPS 访问 `api.acedata.cloud`。
 
 ## 2. 获取能调用该服务的 API Key
 
 1. 登录 [Ace Data Cloud → 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)。
-2. 找到 **通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。本教程需要核对 **OpenAI 图像生成** 的调用权限、余额和当前价格。
+2. 找到 **通用应用**。若没有这个卡片，点击 **初始化通用应用**。通用应用 Key 可用于账号有权使用的多个服务；服务专用 Key 仅限对应服务。首次运行前，检查 **OpenAI 图像生成** 的调用权限、余额和当前价格。
 3. 如果 **通用应用** 卡片上没有 Key，先点击 **创建 API Key**。然后点击图中 **①复制** 使用当前 Key；要给 Dify 单独创建一个 Key，点击 **②管理密钥**，再点右上角 **创建**。
 
 ![复制已有Key或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/get-api-key-en.png)
 
-4. 为单独创建的 Key 填名称，例如 `Dify tutorial`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/openai/images/generations`, `/openai/tasks`。
+4. 为单独创建的 Key 填名称，例如 `Dify`，按需设置用量、过期时间和 API 限制，点击 **创建**，再从列表或应用页复制 Key。如果启用了 **Allowed APIs / 允许的 API**，应同时包含本例所需的生成和任务查询接口：`/openai/images/generations`, `/openai/tasks`。
 
 ![创建独立的Dify凭据](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/87dd8342fe7cfbe7a1614652147c535dddc7bd68/_assets/tutorial/create-api-key-en.png)
 
@@ -74,6 +72,8 @@ A single blue paper sphere on a plain cream background, clean studio photograph,
 | media_urls | media_urls | Array[String] |
 | result | result | Object |
 
+![绑定任务查询输出](https://raw.githubusercontent.com/AceDataCloud/GPTImageDify/65f9f0924eb7ba040148f50a4c61725c6358d866/_assets/tutorial/05-output.png)
+
 点击 **Test Run → Start Run**。如果 240 秒内未生成完，返回 `status=pending` 是正常情况。**不要重跑整个工作流**，否则会再次提交生成。复制已有 task_id，另建 **Start → GPT Image Retrieve Task → Output**，Task ID 填原来的值，等待填 0 或 240；只查询这个任务，直到 `status=succeeded` 且 `success=true`，再打开 `media_urls` 中的链接。Dify 流程绿色成功不等于服务任务已经完成。
 
 ## 6. 检查预期输出
@@ -90,7 +90,6 @@ A single blue paper sphere on a plain cream background, clean studio photograph,
 }
 ```
 
-实际运行示例；你的任务 ID 和链接会不同。
 
 ## 图片选项
 
@@ -101,7 +100,7 @@ GPT Image 2.5 和 2.6 支持 `xhigh`、`max` 画质。2.6 支持构图复杂度�
 | 现象 | 处理方法 |
 |---|---|
 | 授权失败、401/403 | 重新复制完整 API Token，去掉 `Bearer `；检查服务权限、余额、过期时间和允许的 API。 |
-| 参数错误、400 | 核对示例中的模型、操作、分辨率和 JSON 格式，不要混用不同操作的字段。 |
+| 参数错误、400 | 首跑选择 gpt-image-2、1024x1024 和 low 画质；编辑时用编辑工具并给出可访问的参考图片。 |
 | `pending` / 媒体列表为空 | 继续查原任务 ID，不重新生成。 |
 | 429 限流 | 稍后再试并降低并发；不要打开付费生成的自动重试。 |
 | 超时、5xx、任务失败 | 先看原任务与请求历史，再决定是否重提；联系支持只提供 task_id/trace_id，不提供 Key。 |
