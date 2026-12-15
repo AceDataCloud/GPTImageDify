@@ -13,10 +13,6 @@
   },
   "models": {
     "gpt_image_generate_image": [
-      "dall-e-2",
-      "dall-e-3",
-      "gpt-image-1",
-      "gpt-image-1.5",
       "gpt-image-2",
       "gpt-image-2.5-flare",
       "gpt-image-2.5-flare:reverse",
@@ -39,10 +35,6 @@
       "gpt-image-2.6-sunburst:official"
     ],
     "gpt_image_edit_image": [
-      "dall-e-2",
-      "dall-e-3",
-      "gpt-image-1",
-      "gpt-image-1.5",
       "gpt-image-2",
       "gpt-image-2.5-flare",
       "gpt-image-2.5-flare:reverse",
