@@ -57,22 +57,6 @@ parameters:
     pricing depend on the chosen model.
   default: gpt-image-2
   options:
-  - value: dall-e-2
-    label:
-      en_US: dall-e-2
-      zh_Hans: dall-e-2
-  - value: dall-e-3
-    label:
-      en_US: dall-e-3
-      zh_Hans: dall-e-3
-  - value: gpt-image-1
-    label:
-      en_US: gpt-image-1
-      zh_Hans: gpt-image-1
-  - value: gpt-image-1.5
-    label:
-      en_US: gpt-image-1.5
-      zh_Hans: gpt-image-1.5
   - value: gpt-image-2
     label:
       en_US: gpt-image-2
